@@ -19,7 +19,7 @@ VS Code extension
 -----------------
 1. Open VS Code and open the Extensions panel.
 2. Click the "..." at the top right of the panel and choose "Install from VSIX".
-3. Choose hydro-language-0.3.6.vsix.
+3. Choose hydro-language-x.x.x.vsix.
 
 Note
 ----
