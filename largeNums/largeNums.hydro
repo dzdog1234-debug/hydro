@@ -1,0 +1,167 @@
+let version as str => "v1.0.0";
+let phase as str => "Release";
+
+Main() => {
+    hy.write(*"Invalid script: You ran {hy.getHost(format='fs')}/largeNums.hydro but this is a module!");
+}
+
+let debugs as tof => false;
+create new<func>{
+    calc(dec::largeNum, str::Detailed ?? "No") with str {
+        let newNum as dec => largeNum;
+        let count as num => 0;
+        let suffix as str => "";
+
+        create new<loop>{
+            while(=>newNum >> 1000.0) => {
+                change newNum to be => newNum * 0.001;
+                change count to be => count + 1;
+            }
+        }.closeLoop();
+
+        if(=>count == 1) then =>{
+            change suffix to be => if(=>Detailed == "No") then => {"K"} ?? " thousand";
+        }.end();
+        NOT?(=>count == 2) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"M"} ?? " million";
+        }.end();
+        NOT?(=>count == 3) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"B"} ?? " billion";
+        }.end();
+        NOT?(=>count == 4) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"T"} ?? " trillion";
+        }.end();
+        NOT?(=>count == 5) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Qa"} ?? " quadrillion";
+        }.end();
+        NOT?(=>count == 6) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Qi"} ?? " quintillion";
+        }.end();
+        NOT?(=>count == 7) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Sx"} ?? " sextillion";
+        }.end();
+        NOT?(=>count == 8) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Sp"} ?? " septillion";
+        }.end();
+        NOT?(=>count == 9) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Oc"} ?? " octillion";
+        }.end();
+        NOT?(=>count == 10) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"No"} ?? " nonillion";
+        }.end();
+        NOT?(=>count == 11) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Dc"} ?? " decillion";
+        }.end();
+        NOT?(=>count == 12) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Ud"} ?? " undecillion";
+        }.end();
+        NOT?(=>count == 13) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Dd"} ?? " duodecillion";
+        }.end();
+        NOT?(=>count == 14) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Td"} ?? " tredecillion";
+        }.end();
+        NOT?(=>count == 15) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Qad"} ?? " quattuordecillion";
+        }.end();
+        NOT?(=>count == 16) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Qid"} ?? " quindecillion";
+        }.end();
+        NOT?(=>count == 17) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Sxd"} ?? " sexdecillion";
+        }.end();
+        NOT?(=>count == 18) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Spd"} ?? " septendecillion";
+        }.end();
+        NOT?(=>count == 19) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Ocd"} ?? " octodecillion";
+        }.end();
+        NOT?(=>count == 20) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Nod"} ?? " novemdecillion";
+        }.end();
+        NOT?(=>count == 21) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Vg"} ?? " vigintillion";
+        }.end();
+        NOT?(=>count == 22) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Uvg"} ?? " unvigintillion";
+        }.end();
+        NOT?(=>count == 23) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Dvg"} ?? " duovigintillion";
+        }.end();
+        NOT?(=>count == 24) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Tvg"} ?? " trevigintillion";
+        }.end();
+        NOT?(=>count == 25) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Qavg"} ?? " quattuorvigintillion";
+        }.end();
+        NOT?(=>count == 26) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Qivg"} ?? " quinvigintillion";
+        }.end();
+        NOT?(=>count == 27) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Sxvg"} ?? " sesvigintillion";
+        }.end();
+        NOT?(=>count == 28) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Spvg"} ?? " septenvigintillion";
+        }.end();
+        NOT?(=>count == 29) then => {
+            change suffix to be => if(=>Detailed == "No") then => {"Ocvg"} ?? " octovigintillion";
+        }.end();
+        NOT?(=>count > 29) then => {
+            let exponent as num => count * 3;
+            change suffix to be => "e" ++ exponent.parseTo(str);
+        }.end();
+
+        let wholeDigits as num => 1;
+        if(=>newNum >> 100.0) then => {
+            change wholeDigits to be => 3;
+        }.end();
+        NOT?(=>newNum >> 10.0) then => {
+            change wholeDigits to be => 2;
+        }.end();
+        let decimalPlaces as num => 2;
+        let numLen as num => wholeDigits + 1 + decimalPlaces;
+
+        let numStr as str => newNum.parseTo(str);
+        create new<rule>{
+            change numStr => lenAllowed <= numLen;
+            set numStr;
+        }.closeRule();
+        if(=>numStr.sep(-1) == ".0") then =>{
+            change numStr to be => numStr.del(".0");
+        }NOT?(=>numStr.sep(-2) == ".00") then =>{
+            change numStr to be => numStr.del(".00");
+        }.end();
+
+        return => numStr ++ suffix;
+    }.createRule {
+        option => str::Detailed with values: => {detailed: "Yes", detailed: "No"} denying: str;
+    };
+    
+    not(str::strNotation, str::Detailed ?? "No") with str {
+        let rest as str => strNotation;
+        create new<loop>{
+            while(=> rest.len() > 0 AND rest.sep(0) != "e") => {
+                change rest to be => rest.del(0);
+            }
+        }.closeLoop();
+        if(=> rest.len() == 0) then => {
+            return => "";
+        }.end();
+        let ex as str => rest.del(0);
+        let firstNum as num => 0;
+        if(=>debugs) then => {hy.write("Expon: " ++  ex);hy.write("strNotation: " ++ strNotation.sep(0) ++ " " ++ strNotation.sep(1).del(0));}.end();
+       
+        if(=>strNotation.sep(0).parseTo(num) == 1 AND strNotation.sep(1).del(0) == "e" ) then => {
+            if(=>Detailed == "Yes") then => {return => calc(1.0 * 10.0 ^ ex.parseTo(dec), "Yes");}.end();
+            return => calc(1.0 * 10.0 ^ ex.parseTo(dec));
+        }NOT?(=>strNotation.sep(0).parseTo(num) == 1 AND strNotation.sep(1).del(1) == "0" AND strNotation.sep(2).del(1) == "e") then => {
+            if(=>Detailed == "Yes") then => {return => calc(10.0 * 10.0 ^ ex.parseTo(dec), "Yes");}.end();
+            return => calc(10.0 * 10.0 ^ ex.parseTo(dec));
+        }.end();
+    }.createRule{
+         option => str::Detailed with values: => {detailed: "Yes", detailed: "No"} denying: str;
+    };
+}.closeFunc();
+
+let larNums as module;
+
