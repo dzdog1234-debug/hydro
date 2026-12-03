@@ -1,0 +1,44 @@
+let version as str => "v0.0.2";
+let mainV as num => 0;
+let secondV as num => 0;
+let finalV as num => 1;
+let phase as str => "Beta";
+
+create new<func>{
+    print(
+        str::input1 ?? "", str::input2 ?? "", str::input3 ?? "", str::input4 ?? "", str::input5 ?? "", str::input6 ?? "", str::input7 ?? "", str::input8 ?? "", str::input9 ?? "", str::input10 ?? "",
+        str::input11 ?? "", str::input12 ?? "", str::input13 ?? "", str::input14 ?? "", str::input15 ?? "", str::input16 ?? "", str::input17 ?? "", str::input18 ?? "", str::input19 ?? "", str::input20 ?? "",
+        str::input21 ?? "", str::input22 ?? "", str::input23 ?? "", str::input24 ?? "", str::input25 ?? "", str::input26 ?? "", str::input27 ?? "", str::input28 ?? "", str::input29 ?? "", str::input30 ?? "",
+        str::input31 ?? "", str::input32 ?? "", str::input33 ?? "", str::input34 ?? "", str::input35 ?? "", str::input36 ?? "", str::input37 ?? "", str::input38 ?? "", str::input39 ?? "", str::input40 ?? "",
+        str::input41 ?? "", str::input42 ?? "", str::input43 ?? "", str::input44 ?? "", str::input45 ?? "", str::input46 ?? "", str::input47 ?? "", str::input48 ?? "", str::input49 ?? "", str::input50 ?? "",
+        str::input51 ?? "", str::input52 ?? "", str::input53 ?? "", str::input54 ?? "", str::input55 ?? "", str::input56 ?? "", str::input57 ?? "", str::input58 ?? "", str::input59 ?? "", str::input60 ?? "",
+        str::input61 ?? "", str::input62 ?? "", str::input63 ?? "", str::input64 ?? "", str::input65 ?? "", str::input66 ?? "", str::input67 ?? "", str::input68 ?? "", str::input69 ?? "", str::input70 ?? "",
+        str::input71 ?? "", str::input72 ?? "", str::input73 ?? "", str::input74 ?? "", str::input75 ?? "", str::input76 ?? "", str::input77 ?? "", str::input78 ?? "", str::input79 ?? "", str::input80 ?? "",
+        str::input81 ?? "", str::input82 ?? "", str::input83 ?? "", str::input84 ?? "", str::input85 ?? "", str::input86 ?? "", str::input87 ?? "", str::input88 ?? "", str::input89 ?? "", str::input90 ?? "",
+        str::input91 ?? "", str::input92 ?? "", str::input93 ?? "", str::input94 ?? "", str::input95 ?? "", str::input96 ?? "", str::input97 ?? "", str::input98 ?? "", str::input99 ?? "", str::input100 ?? ""
+    ) {
+        hy.write(input1 ++ input2 ++ input3 ++ input4 ++ input5 ++ input6 ++ input7 ++ input8 ++ input9 ++ input10 ++ input11 ++ input12 ++ input13 ++ input14 ++ input15 ++ input16 ++ input17 ++ input18 ++ input19 ++ input20 ++ input21 ++ input22 ++ input23 ++ input24 ++ input25 ++ input26 ++ input27 ++ input28 ++ input29 ++ input30 ++ input31 ++ input32 ++ input33 ++ input34 ++ input35 ++ input36 ++ input37 ++ input38 ++ input39 ++ input40 ++ input41 ++ input42 ++ input43 ++ input44 ++ input45 ++ input46 ++ input47 ++ input48 ++ input49 ++ input50 ++ input51 ++ input52 ++ input53 ++ input54 ++ input55 ++ input56 ++ input57 ++ input58 ++ input59 ++ input60 ++ input61 ++ input62 ++ input63 ++ input64 ++ input65 ++ input66 ++ input67 ++ input68 ++ input69 ++ input70 ++ input71 ++ input72 ++ input73 ++ input74 ++ input75 ++ input76 ++ input77 ++ input78 ++ input79 ++ input80 ++ input81 ++ input82 ++ input83 ++ input84 ++ input85 ++ input86 ++ input87 ++ input88 ++ input89 ++ input90 ++ input91 ++ input92 ++ input93 ++ input94 ++ input95 ++ input96 ++ input97 ++ input98 ++ input99 ++ input100);
+    };
+    sum(dec::input1, dec::input2 ) with dec {
+        return => input1 + input2;
+    };
+    dif(dec::input1, dec::input2) with dec {
+        return => input1 - input2;
+    };
+    clear(){
+        create new<loop>{
+            for(=>i IN rangeOf(100), 1) => {
+                print("\n");
+            }
+        }.closeLoop();
+    };
+    version() with str {
+        return => version;
+    };
+}.closeFunc();
+
+if(=>mainV == 0 AND secondV == 0 AND finalV << 3) then =>{
+    hy.write(*"\tWarning[easyCalls]: The active easyCalls version is {version}, which is in phase {phase}");
+}.end();
+
+let easyCalls as module;
